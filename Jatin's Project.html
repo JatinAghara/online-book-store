@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LuxBook - Premium Book Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(120deg,#1b1f2b,#8c7ae6 80%); font-family:'Segoe UI',sans-serif; }
+        .lux-card { background:rgba(255,255,255,0.93); border-radius:12px; box-shadow:0 8px 40px 0 rgba(32,32,46,0.14); padding:2rem; margin-bottom:2rem;}
+        .lux-nav { background: rgba(40,40,56,0.96);}
+        .lux-logo { font-weight:800; letter-spacing:2px; color: #ffd700 !important;}
+        .lux-btn { background: linear-gradient(90deg,#e1b382,#ffd700); color:#222; border:none;}
+        .lux-btn:hover { background: linear-gradient(90deg,#ffd700,#e1b382); color:#000;}
+        .client-row {display:flex; flex-direction:row; gap:2rem; overflow-x:auto;}
+        .books-row {display:flex; flex-direction:row; gap:1.5rem; overflow-x:auto; padding-bottom:1rem;}
+        .book-card {min-width:250px; max-width:300px; background:#f9e6c2; border-radius:10px; box-shadow:0 2px 16px #aaa; transition:0.35s;}
+        .book-card:hover {box-shadow:0 6px 30px #222; transform:scale(1.04);}
+        .side-banner {background:#e1b382; border-radius:10px; width:230px; flex-shrink:0; text-align:center; padding:2rem;}
+        .side-banner h5 {font-weight:700; color:#1b1f2b;}
+        .scrollbar { scrollbar-width:thin;}
+        .books-row::-webkit-scrollbar { display: none;}
+        .books-row { -ms-overflow-style: none; scrollbar-width: none;}
+        .filter-tag {background:#8c7ae6;color:#fff; padding:0.3rem 1rem; border-radius:24px; margin-right:8px; font-size:0.85em;}
+        .error, .success { font-size:0.95em;}
+        @media (max-width:700px) {
+            .client-row, .books-row { flex-direction:column; gap:1rem;}
+            .side-banner { width:100%; margin-bottom:1rem;}
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar lux-nav navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand lux-logo" href="#">LuxBook</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse " id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#client-signup">Signup</a></li>
+                <li class="nav-item"><a class="nav-link" href="#client-home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#client-shop">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="#client-bestsellers">Bestsellers</a></li>
+                <li class="nav-item"><a class="nav-link" href="#client-about">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="#client-contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="#client-cart">Cart</a></li>
+                <li class="nav-item"><a class="nav-link" href="#client-order">Order</a></li>
+                <li class="nav-item"><a class="nav-link" href="#admin-dashboard">Admin</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container py-4">
+
+    <!-- User Signup/Profile Page -->
+    <section id="client-signup" class="lux-card client-row scrollbar">
+        <div class="side-banner">
+            <h5>New to LuxBook?</h5>
+            <p style="font-size:1.2em;">Create your free account for offers & order tracking.</p>
+        </div>
+        <div class="flex-grow-1">
+            <h3>Sign Up / Profile</h3>
+            <form id="signupForm" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6"><label for="userName" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="userName" required>
+                        <div class="error" id="signErrorName"></div>
+                    </div>
+                    <div class="col-md-6"><label for="userEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="userEmail" required>
+                        <div class="error" id="signErrorEmail"></div>
+                    </div>
+                </div>
+                <div class="row g-3 mt-1">
+                    <div class="col-md-6"><label for="userPassword" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="userPassword" required>
+                        <div class="error" id="signErrorPass"></div>
+                    </div>
+                    <div class="col-md-6"><label for="userMobile" class="form-label">Mobile Number</label>
+                        <input type="text" class="form-control" id="userMobile" required>
+                        <div class="error" id="signErrorMobile"></div>
+                    </div>
+                </div>
+                <button type="submit" class="btn lux-btn mt-3">Create Profile</button>
+                <div class="success mt-2" id="signSuccess"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Home -->
+    <section id="client-home" class="lux-card client-row scrollbar">
+        <div class="side-banner d-flex flex-column justify-content-center align-items-center">
+            <h5>Welcome Offer!</h5>
+            <p>25% off first order.</p>
+            <button class="lux-btn btn">Shop Now</button>
+        </div>
+        <div class="flex-grow-1">
+            <h2>Discover Luxury Books</h2>
+            <div class="books-row">
+                <div class="book-card p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=200&q=80" alt="Book" class="img-fluid mb-2" style="height:120px;"/>
+                    <h5>Elegant Codes</h5>
+                    <span class="filter-tag">Programming</span>
+                    <p>₹499.00</p>
+                    <button class="btn lux-btn">Add to Cart</button>
+                </div>
+                <div class="book-card p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=200&q=80" alt="Book" class="img-fluid mb-2" style="height:120px;"/>
+                    <h5>Golden Thoughts</h5>
+                    <span class="filter-tag">Philosophy</span>
+                    <p>₹399.00</p>
+                    <button class="btn lux-btn">Add to Cart</button>
+                </div>
+                <!-- Add more book-card divs -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="client-shop" class="lux-card client-row scrollbar">
+        <div class="side-banner">
+            <h5>Filter By:</h5>
+            <div>
+                <span class="filter-tag">All</span>
+                <span class="filter-tag">Fiction</span>
+                <span class="filter-tag">Sci-Fi</span>
+                <span class="filter-tag">Business</span>
+            </div>
+        </div>
+        <div class="flex-grow-1">
+            <h3>All Books</h3>
+            <div class="books-row">
+                <div class="book-card p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?auto=format&fit=crop&w=200&q=80" class="img-fluid mb-2" style="height:120px;"/>
+                    <h5>The Innovators</h5>
+                    <span class="filter-tag">Business</span>
+                    <p>₹830.00</p>
+                    <button class="btn lux-btn">Add to Cart</button>
+                </div>
+                <div class="book-card p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=200&q=80" class="img-fluid mb-2" style="height:120px;"/>
+                    <h5>Cosmos</h5>
+                    <span class="filter-tag">Sci-Fi</span>
+                    <p>₹652.00</p>
+                    <button class="btn lux-btn">Add to Cart</button>
+                </div>
+                <!-- More cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section id="client-bestsellers" class="lux-card client-row scrollbar">
+        <div class="side-banner"><h5>Trending</h5><p>Top 5 Books This Month</p></div>
+        <div class="flex-grow-1">
+            <h3>Best Sellers</h3>
+            <div class="books-row">
+                <div class="book-card p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=200&q=80" class="img-fluid mb-2" style="height:120px;"/>
+                    <h5>Luxury Reads</h5>
+                    <span class="filter-tag">Lifestyle</span>
+                    <p>₹999.00</p>
+                    <button class="btn lux-btn">Details</button>
+                </div>
+                <div class="book-card p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1465101178521-c1a091caf5a9?auto=format&fit=crop&w=200&q=80" class="img-fluid mb-2" style="height:120px;"/>
+                    <h5>Rare Editions</h5>
+                    <span class="filter-tag">Collector</span>
+                    <p>₹1250.00</p>
+                    <button class="btn lux-btn">Details</button>
+                </div>
+                <!-- More cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="client-about" class="lux-card client-row scrollbar">
+        <div class="side-banner"><h5>Our Mission</h5><p>Elite collections & exclusive finds.</p></div>
+        <div class="flex-grow-1">
+            <h3>About LuxBook</h3>
+            <p>LuxBook connects readers with handpicked luxury books, rare editions, and bestsellers. Experience award-winning packaging, courier service, and curated reading recommendations for a high-class book vibe.</p>
+            <ul>
+                <li>Launched in 2025, recognized as best online book stop</li>
+                <li>Personal concierge for VIP book hunters</li>
+                <li>Special author events & workshops</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="client-contact" class="lux-card client-row scrollbar">
+        <div class="side-banner">
+            <h5>Contact Info</h5>
+            <p>Phone: +91-XXX-XXX-XXXX<br>Email: support@luxbook.com</p>
+        </div>
+        <div class="flex-grow-1">
+            <h3>Contact Us</h3>
+            <form id="contactForm" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="contactName" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="contactName" required>
+                        <div class="error" id="errorName"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="contactEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="contactEmail" required>
+                        <div class="error" id="errorEmail"></div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <label for="contactMsg" class="form-label">Message</label>
+                    <textarea class="form-control" id="contactMsg" rows="2" required></textarea>
+                    <div class="error" id="errorMsg"></div>
+                </div>
+                <button type="submit" class="btn lux-btn mt-3">Send Message</button>
+                <div class="success mt-2" id="contactSuccess"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Cart -->
+    <section id="client-cart" class="lux-card client-row scrollbar">
+        <div class="side-banner">
+            <h5>Your Offers</h5>
+            <p>Free shipping above ₹1500</p>
+        </div>
+        <div class="flex-grow-1">
+            <h3>Your Cart</h3>
+            <div class="books-row">
+                <div class="book-card p-3 text-center">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=200&q=80" alt="Book" class="img-fluid mb-2" style="height:80px;"/>
+                    <h5>Elegant Codes</h5>
+                    <p>Qty: 2 | ₹499.00</p>
+                    <button class="btn lux-btn">Remove</button>
+                </div>
+                <!-- More items as carted -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Order -->
+    <section id="client-order" class="lux-card client-row scrollbar">
+        <div class="side-banner">
+            <h5>Order Details</h5>
+            <p>Review your selection before payment</p>
+        </div>
+        <div class="flex-grow-1">
+            <h3>Book Order</h3>
+            <form id="orderForm" novalidate>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Book Name</label>
+                        <input type="text" class="form-control" id="orderBook" required value="Elegant Codes">
+                        <div class="error" id="orderErrorBook"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Quantity</label>
+                        <input type="number" class="form-control" id="orderQty" required min="1" value="1">
+                        <div class="error" id="orderErrorQty"></div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <label class="form-label">Deliver To</label>
+                    <input type="text" class="form-control" id="orderAddr" required placeholder="Address">
+                    <div class="error" id="orderErrorAddr"></div>
+                </div>
+                <div class="mt-3">
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-select" id="orderPayment" required>
+                        <option value="">Choose</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="paytm">Paytm/UPI</option>
+                        <option value="cod">Cash on Delivery</option>
+                    </select>
+                    <div class="error" id="orderErrorPay"></div>
+                </div>
+                <button type="submit" class="btn lux-btn mt-3">Pay Now</button>
+                <div class="success mt-2" id="orderSuccess"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Payment Success -->
+    <section id="client-payment-success" class="lux-card client-row scrollbar" style="display:none;">
+        <div class="side-banner">
+            <h1 style="font-size:2.5em;color:#09c176;">
+                <svg style="width:40px;" viewBox="0 0 24 24">
+                    <path fill="#09c176" d="M21,7L9,19L3,13L4.41,11.59L9,16.17L19.59,5.59L21,7Z"/>
+                </svg>
+            </h1>
+            <h5>Payment Success</h5>
+        </div>
+        <div class="flex-grow-1">
+            <h2>Thank you for your order!</h2>
+            <p>Your payment was processed successfully.</p>
+            <div class="mt-2">
+                <strong>Order Summary:</strong>
+                <ul>
+                    <li>Book: <span id="successBook">Elegant Codes</span></li>
+                    <li>Quantity: <span id="successQty">1</span></li>
+                    <li>Price: <span id="successPrice">₹499.00</span></li>
+                    <li>Paid via: <span id="successPay">Credit Card</span></li>
+                </ul>
+            </div>
+            <div class="mt-2">
+                <strong>Next Steps:</strong>
+                <p>Shipping confirmation and tracking info will be emailed.<br>Contact support@luxbook.com for queries.</p>
+                <a href="#client-shop" class="btn lux-btn mt-3">Continue Shopping</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Side Pages (for reference—expand as needed!) -->
+    <section id="admin-dashboard" class="lux-card client-row scrollbar">
+        <div class="side-banner"><h5>Admin Panel</h5></div>
+        <div class="flex-grow-1">
+            <h3 class="admin-label">Admin Dashboard</h3>
+            <ul>
+                <li><a href="#admin-products">Manage Products</a></li>
+                <li><a href="#admin-orders">Manage Orders</a></li>
+                <li><a href="#admin-users">Manage Users</a></li>
+                <li><a href="#admin-messages">View Messages</a></li>
+                <li><a href="#admin-profile">Profile Settings</a></li>
+            </ul>
+        </div>
+    </section>
+    <section id="admin-products" class="lux-card client-row scrollbar">
+        <div class="side-banner"><h5>Admin</h5><p>Products</p></div>
+        <div class="flex-grow-1">
+            <h4>Admin: Products</h4>
+            <form id="productForm">
+                <div class="mb-2"><input class="form-control" placeholder="Book Title" id="bookTitle" required /></div>
+                <div class="mb-2"><input class="form-control" placeholder="Author" id="bookAuthor" required /></div>
+                <div class="mb-2"><input class="form-control" placeholder="Price" type="number" id="bookPrice" required /></div>
+                <div class="mb-2"><input class="form-control" placeholder="Image URL" id="bookImage" required /></div>
+                <button class="btn lux-btn" type="submit">Add Book</button>
+                <div class="mt-2" id="productMsg"></div>
+            </form>
+        </div>
+    </section>
+    <section id="admin-orders" class="lux-card client-row scrollbar">
+        <div class="side-banner"><h5>Admin</h5><p>Orders</p></div>
+        <div class="flex-grow-1"><h4>Admin: Orders</h4><p>Order management will be displayed here.</p></div>
+    </section>
+    <section id="admin-users" class="lux-card client-row scrollbar">
+        <div class="side-banner"><h5>Admin</h5><p>Users</p></div>
+        <div class="flex-grow-1"><h4>Admin: Users</h4><p>User management panel.</p></div>
+    </section>
+    <section id="admin-messages" class="lux-card client-row scrollbar">
+        <div class="side-banner"><h5>Admin</h5><p>Messages</p></div>
+        <div class="flex-grow-1"><h4>Admin: Messages</h4><div>No messages yet.</div></div>
+    </section>
+    <section id="admin-profile" class="lux-card client-row scrollbar">
+        <div class="side-banner"><h5>Admin</h5><p>Profile</p></div>
+        <div class="flex-grow-1">
+            <h4>Admin: Profile Settings</h4>
+            <form id="adminProfileForm">
+                <div class="mb-2"><input class="form-control" placeholder="Admin Name" id="adminName" required /></div>
+                <div class="mb-2"><input class="form-control" placeholder="Email" type="email" id="adminEmail" required /></div>
+                <div class="mb-2"><input class="form-control" placeholder="Password" type="password" id="adminPassword" required /></div>
+                <button class="btn lux-btn" type="submit">Save</button>
+                <div class="mt-2" id="adminMsg"></div>
+            </form>
+        </div>
+    </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Signup Form Validation
+    document.getElementById('signupForm').onsubmit = function(e){
+        e.preventDefault();
+        let v = true;
+        let n = document.getElementById('userName').value.trim();
+        let e1 = document.getElementById('userEmail').value.trim();
+        let p = document.getElementById('userPassword').value.trim();
+        let m = document.getElementById('userMobile').value.trim();
+        document.getElementById('signErrorName').textContent = '';
+        document.getElementById('signErrorEmail').textContent = '';
+        document.getElementById('signErrorPass').textContent = '';
+        document.getElementById('signErrorMobile').textContent = '';
+        document.getElementById('signSuccess').textContent = '';
+        if(!/^[A-Za-z ]{3,30}$/.test(n)) {document.getElementById('signErrorName').textContent = 'Name must be 3-30 letters.';v=false;}
+        if(!/^.+@.+\..+$/.test(e1)) {document.getElementById('signErrorEmail').textContent = 'Enter valid email.';v=false;}
+        if(p.length<6) {document.getElementById('signErrorPass').textContent = 'Password at least 6 chars.';v=false;}
+        if(!/^\d{10}$/.test(m)) {document.getElementById('signErrorMobile').textContent = 'Enter valid 10-digit mobile.';v=false;}
+        if(v) {document.getElementById('signSuccess').textContent = 'Profile created successfully!'; this.reset();}
+    };
+    // Contact Form Validation
+    document.getElementById('contactForm').onsubmit = function(e){
+        e.preventDefault();
+        let valid = true;
+        let name = document.getElementById('contactName').value.trim();
+        let email = document.getElementById('contactEmail').value.trim();
+        let msg = document.getElementById('contactMsg').value.trim();
+        document.getElementById('errorName').textContent = '';
+        document.getElementById('errorEmail').textContent = '';
+        document.getElementById('errorMsg').textContent = '';
+        document.getElementById('contactSuccess').textContent = '';
+        if (!/^[A-Za-z ]{2,40}$/.test(name)) {
+            document.getElementById('errorName').textContent = 'Enter a valid name (2-40 letters)';
+            valid = false;
+        }
+        if (!/^.+@.+\..+$/.test(email)) {
+            document.getElementById('errorEmail').textContent = 'Enter a valid email';
+            valid = false;
+        }
+        if (msg.length < 10) {
+            document.getElementById('errorMsg').textContent = 'Message at least 10 characters';
+            valid = false;
+        }
+        if (valid) {
+            document.getElementById('contactSuccess').textContent = 'Message sent successfully!';
+            this.reset();
+        }
+    };
+    // Order Form Validation + Payment Success
+    document.getElementById('orderForm').onsubmit = function(e){
+        e.preventDefault();
+        let v = true;
+        let book = document.getElementById('orderBook').value.trim();
+        let qty = document.getElementById('orderQty').value.trim();
+        let addr = document.getElementById('orderAddr').value.trim();
+        let pay = document.getElementById('orderPayment').value;
+        document.getElementById('orderErrorBook').textContent = '';
+        document.getElementById('orderErrorQty').textContent = '';
+        document.getElementById('orderErrorAddr').textContent = '';
+        document.getElementById('orderErrorPay').textContent = '';
+        document.getElementById('orderSuccess').textContent = '';
+        if (!book) {document.getElementById('orderErrorBook').textContent = 'Enter book name.'; v=false;}
+        if (isNaN(Number(qty)) || Number(qty)<1) {document.getElementById('orderErrorQty').textContent = 'Min 1 qty.'; v=false;}
+        if (!addr || addr.length<10) {document.getElementById('orderErrorAddr').textContent = 'Address too short.'; v=false;}
+        if (!pay) {document.getElementById('orderErrorPay').textContent = 'Choose payment method.'; v=false;}
+        if (v) {
+            document.getElementById('orderSuccess').textContent = 'Processing Payment...';
+            setTimeout(function(){
+                document.getElementById('client-order').style.display='none';
+                document.getElementById('client-payment-success').style.display='flex';
+                document.getElementById('successBook').textContent = book;
+                document.getElementById('successQty').textContent = qty;
+                document.getElementById('successPay').textContent = (pay==="card")?"Credit Card":(pay==="paytm")?"Paytm/UPI":"Cash on Delivery";
+            },1500);
+            this.reset();
+        }
+    };
+    // Admin Product Validation
+    document.getElementById('productForm').onsubmit = function(e){
+        e.preventDefault();
+        let t = document.getElementById('bookTitle').value.trim();
+        let a = document.getElementById('bookAuthor').value.trim();
+        let p = document.getElementById('bookPrice').value.trim();
+        let i = document.getElementById('bookImage').value.trim();
+        let msg = '';
+        if(!t || !a || !p || !i || Number(p)<=0) msg = "Fill all, price>0";
+        document.getElementById('productMsg').textContent = msg||"Book Added!";
+        if(!msg) this.reset();
+    };
+    // Admin Profile Validation
+    document.getElementById('adminProfileForm').onsubmit = function(e){
+        e.preventDefault();
+        let n=document.getElementById('adminName').value.trim(), e1=document.getElementById('adminEmail').value.trim(), p=document.getElementById('adminPassword').value.trim(), m='';
+        if(!/^[A-Za-z ]{3,30}$/.test(n)) m='Invalid name';
+        else if(!/^.+@.+\..+$/.test(e1)) m='Invalid email';
+        else if(p.length<6) m='Password too short';
+        document.getElementById('adminMsg').textContent = m||"Profile updated!";
+        if(!m) this.reset();
+    };
+</script>
+</body>
+</html>
